@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设计作品集 · Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<script src="portfolio.js" defer></script>
+</head>
+<body>
+<header class="bar"><a class="brand brand-avatar" href="#top" aria-label="返回首页"><img src="assets/character.png" alt="" width="40" height="40"></a><nav aria-label="主导航"><a href="#top">首页</a><a href="#about">关于</a><a href="#work">作品</a></nav><div class="header-actions"><a class="nav-contact" href="#contact">联系</a><button id="edit-content" type="button">编辑内容</button></div></header>
+<main id="top">
+<section class="intro-story" aria-label="作品集开场">
+  <div class="story-panel story-cover" data-scene="0">
+    <h1>Portfolio</h1>
+    <img draggable="false" class="story-character story-reach" src="assets/intro-reach.png" alt="戴深蓝色针织帽的设计师向镜头伸手">
+    <p class="story-caption">设计作品集</p>
+  </div>
+  <div class="story-panel story-profile" data-scene="1" inert aria-hidden="true">
+    <img draggable="false" class="story-character story-reach" src="assets/intro-reach.png" alt="">
+    <div class="story-copy"><p class="label">ABOUT ME</p><h2>让想法，<br>有形可见。</h2><a class="pill" href="#about">关于我</a></div>
+  </div>
+  <div class="story-panel story-process" data-scene="2" inert aria-hidden="true">
+    <div class="story-character story-seated">
+      <img draggable="false" src="assets/intro-seated.png" alt="设计师坐在深蓝色方块上">
+    </div>
+    <div class="story-copy"><p class="label">SELECTED WORKS</p><h2>创意背后，<br>是每一步落地。</h2><a class="pill" href="#work">浏览精选作品</a></div>
+  </div>
+  <button type="button" class="story-next" aria-label="切换到下一幕">下一幕</button>
+</section>
+<section id="about" class="about">
+<div class="profile"><img src="assets/character.png" alt="" loading="lazy"><div><p class="label">ABOUT ME</p><h2>关于我</h2><p>我是一名设计师，关注数字产品体验和视觉表达。这个空间用来收录我的项目与设计探索。</p></div></div>
+<div class="practice" aria-label="设计图片横向画廊"></div>
+</section>
+<section class="work" id="work"><div class="section-head"><div><h2>SELECTED WORKS</h2><p>精选作品</p></div></div>
+<div id="filters" class="filters" aria-label="筛选作品"></div><div id="projects" class="projects"></div></section>
+<section id="strengths" class="strengths"><h2>CORE STRENGTHS</h2><p class="label">核心优势</p><div class="strength-grid">
+<button type="button" aria-pressed="false"><span>◈</span><strong>产品体验</strong><small>梳理问题与关键路径，让复杂流程更清晰。</small></button>
+<button type="button" aria-pressed="false"><span>✳</span><strong>视觉系统</strong><small>用字体、色彩和组件建立统一的视觉语言。</small></button>
+<button type="button" aria-pressed="false"><span>◫</span><strong>信息编排</strong><small>组织内容层级，让读者自然找到重点。</small></button>
+<button type="button" aria-pressed="false"><span>◎</span><strong>交互动效</strong><small>用节奏和过渡呈现状态变化。</small></button>
+</div></section>
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <p class="label">GET IN TOUCH</p>
+  <div class="contact-lead">
+    <h2 id="contact-title"><span>Let’s create</span><br><em>something together.</em></h2>
+    <a class="contact-return" href="#top" aria-label="回到顶部"><span aria-hidden="true"></span></a>
+  </div>
+  <div class="contact-meta">
+    <dl class="contact-details"><div><dt>邮箱</dt><dd>待补充</dd></div><div><dt>电话</dt><dd>待补充</dd></div></dl>
+    <nav class="contact-links" aria-label="页尾导航"><a href="#about">关于</a><a href="#work">作品</a></nav>
+  </div>
+  <footer class="contact-footer"><span>DESIGN PORTFOLIO</span><a href="#top">回到顶部</a></footer>
+</section>
+</main>
+<canvas class="water-surface" aria-hidden="true"></canvas>
+<dialog aria-labelledby="case-title"><form method="dialog"><button class="close" aria-label="关闭案例">×</button></form><div class="case-content"><p class="label" id="case-type"></p><h2 id="case-title"></h2><p id="case-description"></p><div id="case-cover"></div><label class="replace">预览替换封面 <input id="cover-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label><p class="note" id="cover-status" role="status">在当前页面试换封面，刷新后恢复。</p></div></dialog>
+<dialog id="lightbox" aria-label="放大作品"><form method="dialog"><button class="close" aria-label="关闭放大预览">×</button></form><button type="button" class="zoom-image" aria-label="缩小作品"></button></dialog>
+<dialog id="content-editor" aria-labelledby="editor-title">
+  <form id="content-form">
+    <header class="editor-head"><h2 id="editor-title">编辑内容</h2><button id="editor-close" type="button" aria-label="关闭编辑器">×</button></header>
+    <p class="note">修改保存在当前浏览器。你可以继续添加或移除图片。</p>
+    <div id="editor-fields"></div>
+    <footer class="editor-footer"><span id="editor-status" role="status"></span><button type="submit">保存修改</button></footer>
+  </form>
+</dialog>
+</body>
+</html>
